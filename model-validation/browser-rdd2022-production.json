@@ -1,0 +1,38 @@
+[
+  {
+    "case": "GPS street photo",
+    "file": "pathole with gps.png",
+    "state": {
+      "summary": "Detection summary\n\nPotholes\n\n1\n\nCracks\n\n1\n\nPothole\n47.4%\nAlligator crack\n29.2%\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLOv8n Road Damage (RDD2022, Ultralytics 8.4.153) · 273.4 ms",
+      "error": null
+    },
+    "screenshot": "model-validation/browser-rdd2022-pathole-gps.png"
+  },
+  {
+    "case": "Many potholes",
+    "file": "pathole2.png",
+    "state": {
+      "summary": "Detection summary\n\nPotholes\n\n1\n\nCracks\n\n0\n\nPothole\n29.7%\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLOv8n Road Damage (RDD2022, Ultralytics 8.4.153) · 176 ms",
+      "error": null
+    },
+    "screenshot": "model-validation/browser-rdd2022-pathole2.png"
+  },
+  {
+    "case": "Pothole-filled photo",
+    "file": "pothole-filled-photo.jpg",
+    "state": {
+      "summary": "Detection summary\n\nPotholes\n\n0\n\nCracks\n\n0\n\nNo supported damage was detected in this image. This does not prove the road is damage-free.\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLOv8n Road Damage (RDD2022, Ultralytics 8.4.153) · 216.9 ms",
+      "error": null
+    },
+    "screenshot": "model-validation/browser-rdd2022-pothole-filled.png"
+  },
+  {
+    "case": "Crack close-up",
+    "file": "crackpng.png",
+    "state": {
+      "summary": "Detection summary\n\nPotholes\n\n0\n\nCracks\n\n1\n\nAlligator crack\n66.2%\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLOv8n Road Damage (RDD2022, Ultralytics 8.4.153) · 179.8 ms",
+      "error": null
+    },
+    "screenshot": "model-validation/browser-rdd2022-crackpng.png"
+  }
+]

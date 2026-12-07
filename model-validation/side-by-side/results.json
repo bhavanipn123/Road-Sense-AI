@@ -1,0 +1,304 @@
+{
+  "settings": {
+    "confidence": 0.25,
+    "iou": 0.7,
+    "max_det": 300,
+    "agnostic_nms": false,
+    "yolo11n_imgsz": 512,
+    "rdd2022_imgsz": 640
+  },
+  "names": {
+    "pothole-yolo11n": {
+      "0": "pothole"
+    },
+    "rdd2022": {
+      "0": "longitudinal_crack",
+      "1": "transverse_crack",
+      "2": "alligator_crack",
+      "3": "pothole"
+    }
+  },
+  "images": [
+    {
+      "case": "GPS street photo",
+      "filename": "pathole with gps.png",
+      "dimensions": [
+        1280,
+        960
+      ],
+      "rdd2022": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 3,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.4739130437374115,
+          "xyxy": [
+            483.3999938964844,
+            488.88677978515625,
+            670.2193603515625,
+            560.2853393554688
+          ]
+        },
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 2,
+          "sourceClass": "alligator_crack",
+          "label": "Crack",
+          "confidence": 0.29227414727211,
+          "xyxy": [
+            303.1756591796875,
+            272.2901611328125,
+            516.0969848632812,
+            385.1417236328125
+          ]
+        }
+      ],
+      "yolo11n": [
+        {
+          "sourceModel": "pothole-yolo11n",
+          "classIndex": 0,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.29496896266937256,
+          "xyxy": [
+            447.89764404296875,
+            476.5209655761719,
+            739.3156127929688,
+            616.899658203125
+          ]
+        }
+      ],
+      "combinedRaw": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 3,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.4739130437374115,
+          "xyxy": [
+            483.3999938964844,
+            488.88677978515625,
+            670.2193603515625,
+            560.2853393554688
+          ]
+        },
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 2,
+          "sourceClass": "alligator_crack",
+          "label": "Crack",
+          "confidence": 0.29227414727211,
+          "xyxy": [
+            303.1756591796875,
+            272.2901611328125,
+            516.0969848632812,
+            385.1417236328125
+          ]
+        },
+        {
+          "sourceModel": "pothole-yolo11n",
+          "classIndex": 0,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.29496896266937256,
+          "xyxy": [
+            447.89764404296875,
+            476.5209655761719,
+            739.3156127929688,
+            616.899658203125
+          ]
+        }
+      ],
+      "combinedAfterContainment": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 3,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.4739130437374115,
+          "xyxy": [
+            483.3999938964844,
+            488.88677978515625,
+            670.2193603515625,
+            560.2853393554688
+          ]
+        },
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 2,
+          "sourceClass": "alligator_crack",
+          "label": "Crack",
+          "confidence": 0.29227414727211,
+          "xyxy": [
+            303.1756591796875,
+            272.2901611328125,
+            516.0969848632812,
+            385.1417236328125
+          ]
+        }
+      ],
+      "suppressedDuplicates": [
+        {
+          "removed": {
+            "sourceModel": "pothole-yolo11n",
+            "classIndex": 0,
+            "sourceClass": "pothole",
+            "label": "Pothole",
+            "confidence": 0.29496896266937256,
+            "xyxy": [
+              447.89764404296875,
+              476.5209655761719,
+              739.3156127929688,
+              616.899658203125
+            ]
+          },
+          "kept": {
+            "sourceModel": "rdd2022-road-damage",
+            "classIndex": 3,
+            "sourceClass": "pothole",
+            "label": "Pothole",
+            "confidence": 0.4739130437374115,
+            "xyxy": [
+              483.3999938964844,
+              488.88677978515625,
+              670.2193603515625,
+              560.2853393554688
+            ]
+          },
+          "overlap": [
+            0.3260572227051343,
+            1.0
+          ]
+        }
+      ],
+      "comparisonImage": "pathole-with-gps-comparison.jpg"
+    },
+    {
+      "case": "Many potholes",
+      "filename": "pathole2.png",
+      "dimensions": [
+        886,
+        595
+      ],
+      "rdd2022": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 3,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.2971178889274597,
+          "xyxy": [
+            391.65057373046875,
+            190.50289916992188,
+            438.9037170410156,
+            207.60926818847656
+          ]
+        }
+      ],
+      "yolo11n": [],
+      "combinedRaw": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 3,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.2971178889274597,
+          "xyxy": [
+            391.65057373046875,
+            190.50289916992188,
+            438.9037170410156,
+            207.60926818847656
+          ]
+        }
+      ],
+      "combinedAfterContainment": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 3,
+          "sourceClass": "pothole",
+          "label": "Pothole",
+          "confidence": 0.2971178889274597,
+          "xyxy": [
+            391.65057373046875,
+            190.50289916992188,
+            438.9037170410156,
+            207.60926818847656
+          ]
+        }
+      ],
+      "suppressedDuplicates": [],
+      "comparisonImage": "pathole2-comparison.jpg"
+    },
+    {
+      "case": "Pothole-filled photo",
+      "filename": "pothole-filled-photo.jpg",
+      "dimensions": [
+        3593,
+        1960
+      ],
+      "rdd2022": [],
+      "yolo11n": [],
+      "combinedRaw": [],
+      "combinedAfterContainment": [],
+      "suppressedDuplicates": [],
+      "comparisonImage": "pothole-filled-photo-comparison.jpg"
+    },
+    {
+      "case": "Crack close-up",
+      "filename": "crackpng.png",
+      "dimensions": [
+        555,
+        740
+      ],
+      "rdd2022": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 2,
+          "sourceClass": "alligator_crack",
+          "label": "Crack",
+          "confidence": 0.6623139977455139,
+          "xyxy": [
+            3.222665786743164,
+            5.749139785766602,
+            555.0,
+            740.0
+          ]
+        }
+      ],
+      "yolo11n": [],
+      "combinedRaw": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 2,
+          "sourceClass": "alligator_crack",
+          "label": "Crack",
+          "confidence": 0.6623139977455139,
+          "xyxy": [
+            3.222665786743164,
+            5.749139785766602,
+            555.0,
+            740.0
+          ]
+        }
+      ],
+      "combinedAfterContainment": [
+        {
+          "sourceModel": "rdd2022-road-damage",
+          "classIndex": 2,
+          "sourceClass": "alligator_crack",
+          "label": "Crack",
+          "confidence": 0.6623139977455139,
+          "xyxy": [
+            3.222665786743164,
+            5.749139785766602,
+            555.0,
+            740.0
+          ]
+        }
+      ],
+      "suppressedDuplicates": [],
+      "comparisonImage": "crackpng-comparison.jpg"
+    }
+  ]
+}

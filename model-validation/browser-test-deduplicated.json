@@ -1,0 +1,51 @@
+[
+  {
+    "case": "GPS street photo",
+    "filename": "pathole with gps.png",
+    "state": {
+      "busy": false,
+      "summary": "Detection summary\n\nPotholes\n\n1\n\nCracks\n\n1\n\nPothole\n47.4%\nAlligator crack\n29.2%\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLO11n pothole + RDD2022 road-damage models · 289.2 ms",
+      "error": null,
+      "boxCount": 2
+    },
+    "screenshot": "model-validation/browser-pathole-with-gps-deduplicated.png"
+  },
+  {
+    "case": "Many potholes",
+    "filename": "pathole2.png",
+    "state": {
+      "busy": false,
+      "summary": "Detection summary\n\nPotholes\n\n1\n\nCracks\n\n0\n\nPothole\n29.7%\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLO11n pothole + RDD2022 road-damage models · 429.8 ms",
+      "error": null,
+      "boxCount": 1
+    },
+    "screenshot": "model-validation/browser-pathole2-deduplicated.png"
+  },
+  {
+    "case": "Pothole-filled photo",
+    "filename": "pothole-filled-photo.jpg",
+    "state": {
+      "busy": false,
+      "summary": "Detection summary\n\nPotholes\n\n0\n\nCracks\n\n0\n\nNo supported damage was detected in this image. This does not prove the road is damage-free.\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLO11n pothole + RDD2022 road-damage models · 431 ms",
+      "error": null,
+      "boxCount": 0
+    },
+    "screenshot": "model-validation/browser-pothole-filled-deduplicated.png"
+  },
+  {
+    "case": "Crack close-up",
+    "filename": "crackpng.png",
+    "state": {
+      "busy": false,
+      "summary": "Detection summary\n\nPotholes\n\n0\n\nCracks\n\n1\n\nAlligator crack\n66.2%\n\nConfidence is the model score, not damage severity. The image models do not estimate pothole depth or physical dimensions. Model predictions can miss damage or mark the wrong area; review before reporting.\n\nYOLO11n pothole + RDD2022 road-damage models · 760.1 ms",
+      "error": null,
+      "boxCount": 1
+    },
+    "screenshot": "model-validation/browser-crackpng-deduplicated.png"
+  },
+  {
+    "downloadFiles": [
+      "crackpng-annotated.jpg"
+    ]
+  }
+]

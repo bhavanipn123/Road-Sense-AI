@@ -1,0 +1,417 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import "react-leaflet-cluster/dist/assets/MarkerCluster.css";
+@import "react-leaflet-cluster/dist/assets/MarkerCluster.Default.css";
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-muted: #f8fafb;
+  --border: #e2e8f0;
+  --text-primary: #1f2937;
+  --text-secondary: #475569;
+  --priority-high: #ef4444;
+  --priority-medium: #f59e0b;
+  --priority-low: #10b981;
+}
+
+body {
+  background-color: var(--surface-muted);
+  color: var(--text-primary);
+  font-family: var(--font-inter), Arial, sans-serif;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+h1 {
+  font-family: var(--font-poppins), Arial, sans-serif;
+  font-weight: 700 !important;
+  line-height: 1.2;
+}
+
+h2, h3, h4 {
+  font-family: var(--font-montserrat), Arial, sans-serif;
+  font-weight: 600 !important;
+  line-height: 1.35;
+}
+
+button, [role="tab"], nav a {
+  font-family: var(--font-poppins), Arial, sans-serif;
+  font-weight: 500 !important;
+}
+
+input, select, textarea {
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+:where(small, time, [class~="text-xs"], [class*="text-[10px"], [class*="text-[11px"]) {
+  font-family: var(--font-roboto), Arial, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #93c5fd;
+}
+
+/* Leaflet Custom Marker Styles */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  background-color: #f8fafc !important;
+}
+
+.roadsense-marker-icon { background: transparent; border: 0; }
+.roadsense-marker {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 2px 0 0 1px;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  background: var(--marker-color);
+  box-shadow: 0 2px 9px #33415555;
+  transform: rotate(-45deg);
+}
+.roadsense-marker > span {
+  position: absolute;
+  inset: 6px;
+  border: 2px solid #ffffffd9;
+  border-radius: 50%;
+}
+.roadsense-user-marker {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 0 7px #3b82f644, 0 2px 9px #33415555;
+}
+.roadsense-user-marker > span { width: 7px; height: 7px; border-radius: 50%; background: white; }
+.leaflet-popup-content-wrapper { max-width: min(300px, calc(100vw - 48px)); }
+
+.custom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.custom-marker:hover {
+  transform: scale(1.15);
+  z-index: 999 !important;
+}
+
+.marker-high {
+  background: radial-gradient(circle, #ef4444 0%, #b91c1c 100%);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.6);
+}
+
+.marker-medium {
+  background: radial-gradient(circle, #f59e0b 0%, #b45309 100%);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+}
+
+.marker-low {
+  background: radial-gradient(circle, #10b981 0%, #047857 100%);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.5);
+}
+
+.marker-cluster {
+  background: radial-gradient(circle, #60a5fa 0%, #2563eb 100%);
+  border: 2.5px solid #bfdbfe;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.6);
+}
+
+/* Leaflet Popup */
+.leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-radius: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+
+.leaflet-popup-tip {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+  padding: 8px !important;
+}
+.leaflet-popup-close-button:hover {
+  color: #1f2937 !important;
+}
+
+/* Retheme existing utility-heavy pages without changing their layout or behavior. */
+:where([class*="bg-[#"]) {
+  background-color: #ffffff !important;
+}
+
+:where([class*="border-[#"]) {
+  border-color: #e2e8f0 !important;
+}
+
+:where([class~="bg-slate-900"], [class~="bg-slate-950"], [class~="bg-slate-800"]) {
+  background-color: #f1f5f9 !important;
+}
+
+:where([class*="hover:bg-slate-900"], [class*="hover:bg-slate-800"]) {
+  background-color: #f1f5f9 !important;
+}
+
+:where([class*="border-slate-800"], [class*="border-slate-900"]) {
+  border-color: #e2e8f0 !important;
+}
+
+:where([class~="text-white"], [class*="text-slate-100"], [class*="text-slate-200"]) {
+  color: #1f2937 !important;
+}
+
+:where([class*="hover:text-white"]) {
+  color: #1f2937 !important;
+}
+
+:where([class*="text-slate-300"]) {
+  color: #475569 !important;
+}
+
+:where([class*="text-slate-400"], [class*="text-slate-500"]) {
+  color: #64748b !important;
+}
+
+:where([class*="text-blue-300"], [class*="text-blue-400"]) {
+  color: #2563eb !important;
+}
+
+:where([class*="text-emerald-300"], [class*="text-emerald-400"]) {
+  color: #047857 !important;
+}
+
+:where([class*="text-amber-300"], [class*="text-amber-400"]) {
+  color: #b45309 !important;
+}
+
+:where([class*="text-red-300"], [class*="text-red-400"]) {
+  color: #b91c1c !important;
+}
+
+:where([class*="text-purple-300"], [class*="text-purple-400"]) {
+  color: #7e22ce !important;
+}
+
+:where([class*="text-cyan-300"], [class*="text-cyan-400"]) {
+  color: #0e7490 !important;
+}
+
+:where([class~="text-white"][class~="bg-blue-600"],
+       [class~="text-white"][class~="bg-red-500"],
+       [class~="text-white"][class~="bg-red-600"],
+       [class~="text-white"][class~="bg-amber-500"],
+       [class~="text-white"][class~="bg-amber-600"],
+       [class~="text-white"][class~="bg-emerald-500"],
+       [class~="text-white"][class~="bg-emerald-600"],
+       [class~="text-white"][class~="bg-green-600"],
+       [class~="text-white"][class*="bg-gradient"],
+       .marker-high, .marker-medium, .marker-low, .marker-cluster) {
+  color: #ffffff !important;
+}
+
+[data-section="overview"] {
+  --section-soft: #eaf6fd;
+  --section-selected: #d7edfa;
+  --section-border: #b8dced;
+  --section-button: #c6e7f7;
+  --section-accent: #245f7d;
+}
+
+[data-section="dashboard"] {
+  --section-soft: #fff9e6;
+  --section-selected: #fff0bd;
+  --section-border: #eedb9d;
+  --section-button: #f8e6a3;
+  --section-accent: #715b19;
+}
+
+[data-section="reports"] {
+  --section-soft: #fff0f3;
+  --section-selected: #fbdce5;
+  --section-border: #efc3d0;
+  --section-button: #f6d2de;
+  --section-accent: #8d3e57;
+}
+
+[data-section="map"] {
+  --section-soft: #eaf8f1;
+  --section-selected: #d6f0e2;
+  --section-border: #b9dfcc;
+  --section-button: #c9ead8;
+  --section-accent: #2e6a50;
+}
+
+[data-section="teams"] {
+  --section-soft: #f4effc;
+  --section-selected: #e9def8;
+  --section-border: #d5c3ec;
+  --section-button: #e2d4f5;
+  --section-accent: #604b83;
+}
+
+:where([data-section]) {
+  background-color: #ffffff !important;
+  color: var(--text-primary);
+}
+
+:where([data-section]) :where([class*="bg-[#0"]) {
+  background-color: var(--section-soft) !important;
+}
+
+:where([data-section]) :where([class*="border-[#"]) {
+  border-color: var(--section-border) !important;
+}
+
+:where([data-section]) :where([class~="bg-blue-600"], [class~="bg-blue-700"]) {
+  background-color: var(--section-button) !important;
+  border-color: var(--section-border) !important;
+  color: var(--section-accent) !important;
+}
+
+:where([data-section]) :where([class*="bg-blue-500/"], [class*="bg-blue-600/"]) {
+  background-color: var(--section-selected) !important;
+}
+
+:where([data-section]) :where([class*="text-blue-300"], [class*="text-blue-400"], [class*="text-blue-500"]) {
+  color: var(--section-accent) !important;
+}
+
+:where([data-section]) :where([class*="from-red-600"][class*="to-amber-600"]) {
+  background-image: linear-gradient(90deg, var(--section-button), var(--section-button)) !important;
+  color: var(--section-accent) !important;
+  box-shadow: 0 4px 12px rgb(31 41 55 / 8%) !important;
+}
+
+:where([data-section]) :where(input, select, textarea, button, a) {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+:where([data-section]) :where(input, select, textarea):focus-visible,
+:where([data-section]) :where(button, a):focus-visible {
+  outline: 3px solid var(--section-border);
+  outline-offset: 2px;
+}
+
+:where([data-section]) :where(input, select, textarea) {
+  border-color: #d8dee8 !important;
+  background-color: #ffffff !important;
+  color: #283342 !important;
+}
+
+:where([data-section]) :where(input, select, textarea)::placeholder {
+  color: #687586 !important;
+}
+
+:where([data-section]) :where([class*="rounded-xl"], [class*="rounded-2xl"]) {
+  box-shadow: 0 2px 8px rgb(31 41 55 / 5%);
+}
+
+header {
+  background-color: rgb(255 255 255 / 96%) !important;
+  border-color: #e2e8f0 !important;
+  color: #253244 !important;
+  box-shadow: 0 2px 10px rgb(31 41 55 / 5%);
+}
+
+header :where([class*="bg-[#"]) {
+  background-color: #f1f7fb !important;
+  border-color: #d7e4ee !important;
+}
+
+header :where([class*="text-white"], [class*="text-slate-200"], [class*="text-slate-300"]) {
+  color: #334155 !important;
+}
+
+header :where([class*="text-blue-300"], [class*="text-blue-400"]) {
+  color: #315f7b !important;
+}
+
+header nav a[aria-current="page"] {
+  font-weight: 600 !important;
+}
+
+footer {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #475569 !important;
+}
+
+footer :where([class*="text-white"], [class*="text-slate-300"], [class*="text-slate-400"]) {
+  color: #475569 !important;
+}
+
+footer h4 {
+  color: #263445 !important;
+}
+
+@media (max-width: 640px) {
+  body {
+    line-height: 1.55;
+  }
+
+  h1 {
+    line-height: 1.25;
+  }
+}
+
+/* Animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s infinite;
+}
+
+@keyframes scan-radar {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+.animate-radar-sweep {
+  animation: scan-radar 2s linear infinite;
+}

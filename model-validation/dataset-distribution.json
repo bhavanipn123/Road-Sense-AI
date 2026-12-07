@@ -1,0 +1,22 @@
+{
+  "train": {
+    "imagesWithLabelFiles": 5982,
+    "backgroundFiles": 5153,
+    "instancesByClass": {
+      "0": 1588
+    },
+    "imagesByClass": {
+      "0": 829
+    }
+  },
+  "val": {
+    "imagesWithLabelFiles": 1518,
+    "backgroundFiles": 1319,
+    "instancesByClass": {
+      "0": 379
+    },
+    "imagesByClass": {
+      "0": 199
+    }
+  }
+}
